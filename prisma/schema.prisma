@@ -1,0 +1,112 @@
+// schema.prisma
+// This file defines your Prisma schema,
+// see https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id            String    @id @default(cuid())
+  shopifyDomain String    @unique
+  accessToken   String
+  cappedAmount  Float
+  currentUsage  Float     @default(0.0)
+  /// AppSubscriptionLineItem GID for the usage-based line item (required for appUsageRecordCreate).
+  usageLineItemId String?
+  billingActive Boolean   @default(false)
+  planName      String?
+  subscriptionId String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  affiliates    Affiliate[]
+  referralEvents ReferralEvent[]
+  pixelAttributions AffiliatePixelAttribution[]
+}
+
+model Affiliate {
+  id                 String    @id @default(cuid())
+  name               String
+  uniqueIdentifier   String    @unique // e.g., TIENDASMART
+  commissionPercentage Float     @default(0.0) // Percentage to pay the affiliate
+  shopId             String
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  shop               Shop      @relation(fields: [shopId], references: [id])
+  referralEvents     ReferralEvent[]
+
+  @@index([shopId])
+}
+
+/// Last affiliate ref seen for a Shopify Web Pixel clientId (stable across storefront → checkout).
+model AffiliatePixelAttribution {
+  id                   String   @id @default(cuid())
+  shopId               String
+  clientId             String
+  affiliateIdentifier  String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@unique([shopId, clientId])
+  @@index([clientId])
+}
+
+enum ReferralEventStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+model ReferralEvent {
+  id                 String    @id @default(cuid())
+  affiliateId        String
+  orderId            String    @unique // Shopify Order ID to ensure idempotency
+  totalAmount        Float     // Total amount of the sale
+  appCommission      Float     // 5% fixed commission for the app
+  affiliateCommission Float     // Calculated commission for the affiliate
+  status             ReferralEventStatus @default(PENDING)
+  /// Shopify AppUsageRecord GID after successful appUsageRecordCreate.
+  appUsageRecordId   String?
+  /// Last billing error message when status is FAILED.
+  billingError       String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  affiliate          Affiliate @relation(fields: [affiliateId], references: [id])
+  shopId             String
+  shop               Shop      @relation(fields: [shopId], references: [id])
+
+  @@index([affiliateId])
+  @@index([shopId])
+  @@index([orderId])
+}

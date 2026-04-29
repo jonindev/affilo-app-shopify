@@ -1,0 +1,24 @@
+name = "affiliate-web-pixel"
+type = "web_pixel_extension"
+uid = "20e5b377-a9df-81ca-0c81-87249e0f1566caa28abd"
+
+runtime_context = "strict"
+
+[settings]
+type = "object"
+
+[settings.fields.backendUrl]
+name = "Backend URL"
+description = "Public app backend URL to receive conversion events"
+type = "single_line_text_field"
+validations =  [
+  { name = "min", value = "1" }
+]
+
+[settings.fields.shopDomain]
+name = "Shop domain"
+description = "Store myshopify domain used by backend attribution"
+type = "single_line_text_field"
+validations = [
+  { name = "regex", value = "^[a-z0-9-]+\\.myshopify\\.com$" }
+]

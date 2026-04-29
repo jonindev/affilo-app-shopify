@@ -1,0 +1,63 @@
+# Cursor AI Rules for Shopify Affiliate & Commission Engine
+
+These rules provide guidance for AI agents interacting with the codebase. Adherence to these guidelines is crucial for maintaining code quality, consistency, and alignment with project requirements.
+
+## 1. General Principles
+
+*   **Prioritize Security:** All code changes must consider security implications. Implement robust input validation, output sanitization, and secure communication practices (e.g., HMAC validation).
+*   **Focus on Robustness:** Ensure error handling is comprehensive, especially for external API calls (Shopify GraphQL). Implement retry mechanisms with exponential backoff for rate-limited operations.
+*   **Aim for Scalability:** While developing the MVP, design decisions should consider the theoretical scalability requirements (1,000+ stores, high transaction volumes).
+*   **Idempotency:** All billing-related operations **must** be idempotent to prevent duplicate charges or inconsistent states.
+*   **Code Clarity & Readability:** Write clean, concise, self-documenting code. Use meaningful variable and function names. Add comments where complexity warrants.
+*   **Test-Driven Development (TDD) / Comprehensive Testing:** For any new feature or bug fix, create relevant test cases (unit, integration, E2E) to ensure correctness and prevent regressions.
+
+## 2. Tech Stack Specific Rules
+
+### TypeScript
+*   Use strict TypeScript types. Avoid `any` where possible. Prefer explicit types and interfaces.
+*   Leverage `zod` for schema validation of API inputs, payloads, and data structures.
+
+### React & Polaris
+*   Follow React best practices for component design, state management, and lifecycle.
+*   Utilize Shopify Polaris components for the Admin UI to maintain consistency with the Shopify ecosystem.
+*   Ensure accessibility (A11y) in all UI components.
+
+### Remix / React Router
+*   Adhere to Remix's conventions for routes, loaders, actions, and mutations.
+*   Handle data fetching and mutations within Remix's data model.
+
+### Prisma & SQLite (and PostgreSQL consideration)
+*   Maintain a clear and well-defined `schema.prisma`.
+*   Generate Prisma clients and migrations properly.
+*   For local development, use SQLite. For production considerations, anticipate and plan for PostgreSQL migration, including indexing and partitioning strategies.
+
+### Shopify API Interactions
+*   Always use the Shopify GraphQL Admin API for interacting with Shopify resources.
+*   Respect API rate limits. Implement `Throttling` mechanisms for GraphQL calls.
+*   Handle `AppSubscription` and `UsageRecord` creation with care, ensuring correct `cappedAmount` and usage charge calculations.
+
+### Web Pixel
+*   Adhere strictly to the Web Pixel extension guidelines. Do not use legacy ScriptTags.
+*   Ensure the Web Pixel effectively captures `checkout_completed` events and securely transmits data to the app's backend.
+
+## 3. Architecture & Design Patterns
+
+*   **Modular Design:** Structure the codebase into logical modules (e.g., `affiliates`, `billing`, `tracking`).
+*   **Separation of Concerns:** Clearly separate UI logic, business logic, and data access layers.
+*   **Composition over Inheritance:** Prefer functional components and composition for reusable logic.
+*   **Asynchronous Processing:** For heavy or potentially rate-limited operations (like `UsageRecord` creation), consider asynchronous processing via message queues (e.g., BullMQ with Redis).
+
+## 4. DevOps & Environment
+
+*   **Docker:** Utilize Docker for consistent development, staging, and production environments.
+*   **CI/CD:** Follow the proposed GitHub Actions workflow for linting, testing, building, and deploying.
+*   **Secret Management:** Implement secure handling of API keys and sensitive credentials. Never hardcode secrets.
+
+## 5. Collaboration & Review
+
+*   **Clear Commit Messages:** Write descriptive and concise commit messages.
+*   **Adherence to Plan:** Ensure all changes align with the `PLAN_DESARROLLO_AFFILIATE_ENGINE.md`.
+*   **No Unnecessary Refactoring:** Focus on the task at hand. Avoid unrelated refactoring unless explicitly requested or necessary to fix a critical issue.
+
+---
+**AI Agent Signature:** When making changes, explicitly reference the rule(s) or section(s) from this document that guided your decision.

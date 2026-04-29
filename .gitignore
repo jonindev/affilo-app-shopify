@@ -1,0 +1,92 @@
+# ------------------------------------------------------------
+# Dependencies
+# ------------------------------------------------------------
+node_modules/
+
+# ------------------------------------------------------------
+# Environment and secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.csr
+*.ovpn
+*.kubeconfig
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# ------------------------------------------------------------
+# Build and cache artifacts
+# ------------------------------------------------------------
+.cache/
+build/
+dist/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.vite/
+.turbo/
+.eslintcache
+
+# React Router / Remix generated
+.react-router/
+public/build/
+public/_dev/
+app/public/build/
+app/build/
+
+# Extension build outputs
+extensions/*/dist/
+
+# ------------------------------------------------------------
+# Local databases and runtime data
+# ------------------------------------------------------------
+prisma/dev.sqlite
+prisma/dev.sqlite-journal
+prisma/*.sqlite
+prisma/*.sqlite-journal
+database.sqlite
+*.db
+*.db-journal
+
+# ------------------------------------------------------------
+# Logs and temporary files
+# ------------------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.pid
+*.seed
+tmp/
+temp/
+.tmp/
+
+# ------------------------------------------------------------
+# OS and editor files
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------
+# Shopify local development artifacts
+# ------------------------------------------------------------
+.shopify/*
+.shopify.lock
+

@@ -31,10 +31,10 @@
     "@react-router/fs-routes": "^7.12.0",
     "@react-router/node": "^7.12.0",
     "@react-router/serve": "^7.12.0",
-    "@shopify/app-bridge-react": "^4.2.4",
+    "@shopify/app-bridge-react": "^4.2.11",
     "@shopify/polaris": "^13.9.5",
-    "@shopify/shopify-app-react-router": "^1.1.0",
-    "@shopify/shopify-app-session-storage-prisma": "^9.0.0",
+    "@shopify/shopify-app-react-router": "^1.2.1",
+    "@shopify/shopify-app-session-storage-prisma": "^9.0.1",
     "bottleneck": "^2.19.5",
     "bullmq": "^5.76.4",
     "ioredis": "^5.10.1",
@@ -47,9 +47,9 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@shopify/api-codegen-preset": "^2.0.0",
+    "@shopify/api-codegen-preset": "^2.0.1",
     "@shopify/cli": "^3.93.2",
-    "@shopify/polaris-types": "1.0.1",
+    "@shopify/polaris-types": "1.0.7",
     "@types/eslint": "^9.6.1",
     "@types/node": "^25.5.2",
     "@types/react": "^18.3.25",
@@ -66,7 +66,7 @@
     "prettier": "^3.6.2",
     "typescript": "^5.9.3",
     "vite": "^6.3.6",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.9"
   },
   "workspaces": {
     "packages": [
